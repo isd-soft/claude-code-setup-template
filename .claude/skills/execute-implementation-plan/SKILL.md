@@ -18,7 +18,7 @@ The argument is the plan file (`ai/docs/plans/[FeatureName]/[NN]-[story-title].m
 
 ## Execution Rules
 
-1. Execute one step at a time, in plan order. Never skip, reorder, or combine steps.
+1. Execute one step at a time, in plan order, without reordering or combining steps. Skip a step only after the user agrees (see rule 3), and report the skip with its reason.
 2. Confirm once at the start (see Start). After approval, run all steps back to back without per-step confirmation.
 3. Pause only for real decisions: ambiguous requirements, conflicts between the plan and conventions or existing code, scope changes, destructive operations, and new dependencies to install. Where existing code conflicts with CLAUDE.md or convention files but the plan does not, follow the conventions without pausing and report it as a deviation.
 4. Never proceed past a failing build or test. Fix implementation bugs in place; stop and ask when a failure reveals ambiguity or an error in the plan.
@@ -69,7 +69,7 @@ After all steps:
 3. Run the project's format and lint commands on the changed files and fix what they report. Never hand-format generated code (for example migrations).
 4. Acceptance criteria: walk the plan's traceability table and verify each criterion with the method it names.
    - Test data first: if a database tool is available, query for an existing record matching each criterion's preconditions, and for negative or edge cases one that does not match. Drive verification straight to it. If no matching data exists, say so instead of verifying against an unrepresentative record.
-   - UI criteria: verify live with a browser automation skill or tool if available (start the app if it is down, authenticate, walk each criterion). Capture one labelled screenshot per criterion and per edge or negative case it names, showing the expected outcome. A UI criterion without a screenshot is not verified.
+   - UI criteria: first check that `playwright-cli` is installed (`playwright-cli --version`). If it is not, use another browser automation skill or tool if available, with the same one-screenshot-per-criterion rule. Otherwise verify live with the `playwright-qa-cli` skill (Skill tool). Pass it the story ref as ticket id, the UI criteria with the test-data ids found above, and the screenshots folder from Output Location as its `output_dir`. It starts the app if needed, authenticates, captures one labelled screenshot per criterion and per edge or negative case, and writes `REPORT.md` with a verdict into that folder. A UI criterion without a screenshot is not verified. On Fails, fix implementation bugs, re-run the affected tests, then re-run the skill; on Blocked or Partially verified, report the reason and list the unverified criteria for manual verification.
    - Backend criteria: verify with targeted tests or API calls.
    - Ask the user to confirm only criteria that cannot be verified automatically.
 
@@ -88,7 +88,7 @@ Before writing the log, verify:
 
 Mirror the plan path: a plan at `ai/docs/plans/[FeatureName]/[NN]-[story-title].md` gets its execution log at `ai/docs/logs/[FeatureName]/[NN]-[story-title].md`, and screenshots in `ai/docs/logs/[FeatureName]/[NN]-[story-title]/`. Create the directories if missing.
 
-The log contains: steps executed and skipped, deviations, files created and modified, test results, review findings and their resolution, lint results, acceptance-criteria results with the screenshot or test referenced per criterion, warnings and notes.
+The log contains: steps executed and skipped, deviations, files created and modified, test results, review findings and their resolution, lint results, acceptance-criteria results with the screenshot or test referenced per criterion, the live-QA verdict with a link to its `REPORT.md`, warnings and notes.
 
 ## Handoff
 
@@ -97,5 +97,5 @@ Reply in chat with:
 2. Files created and modified.
 3. Tests: passed and failed per module; layers verified live instead of by tests.
 4. Review verdict: safe to merge or needs fixes, with open findings.
-5. Acceptance criteria per story: verified count out of total, and each criterion needing manual verification with the reason.
+5. Acceptance criteria per story: verified count out of total, the live-QA verdict for UI criteria, and each criterion needing manual verification with the reason.
 6. The saved log path and next steps: manual checks still needed, then creating a pull request.

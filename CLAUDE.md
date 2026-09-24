@@ -12,6 +12,9 @@
 ## Commands and scripts
 [Frequently used commands/scripts (build, test, lint, format, run), the directories they need to be run from, and short descriptions of what they do]
 
+## Local run & QA
+[Facts the playwright-qa-cli skill needs to verify features live: app base URL and backend URL if separate; command to start each server and the directory it runs from; health-check URL for each server; authentication method (auth script and the storage-state file it writes, or an existing state file kept outside the repo); how to find test data (database tool, API, seed data) and the route pattern for each page; text of any global loader or background-job indicator]
+
 ## Module documentation
 [List of the modules' CLAUDE.md files with descriptions of their responsibilities]
 
