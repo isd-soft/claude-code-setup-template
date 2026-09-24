@@ -29,8 +29,8 @@ Template/                 <- start Claude Code here
 A multi-root workspace (`.code-workspace`) can also group several projects, but it works worse with Claude Code:
 
 - A Claude Code session has one working directory. The other workspace folders are at best *additional directories*, and by default Claude Code does **not** load `CLAUDE.md` files from additional directories (only with the `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` environment variable).
-- There is no shared parent folder, so there is nowhere to put a general `CLAUDE.md` that describes the whole solution, or shared `.claude/` settings, skills and rules. They would have to be duplicated in each project or kept in one project and applied to the others.
-- Claude Code does not read the `.code-workspace` file, so the grouping means nothing to it.
+- There is no shared parent folder, so there is nowhere to put a general `CLAUDE.md` that describes the whole solution, or shared `.claude/` settings, skills and rules. They would have to be duplicated in each project or kept in one project and applied to the others. Adding that project with `--add-dir` (or `/add-dir`) loads its skills, agents and commands, but not its `settings.json` (apart from plugin settings), `.mcp.json` or rules. A folder listed in `permissions.additionalDirectories` in settings gets file access only and loads no configuration at all.
+- The Claude Code documentation does not describe any support for `.code-workspace` files, so the grouping should be expected to mean nothing to it.
 
 ## Adding a project
 
