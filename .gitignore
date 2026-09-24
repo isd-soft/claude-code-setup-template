@@ -1,0 +1,5 @@
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Serena memories (memory tools are disabled; folder is auto-created)
+.serena/memories/
