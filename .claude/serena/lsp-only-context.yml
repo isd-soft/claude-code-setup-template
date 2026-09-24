@@ -15,6 +15,7 @@ prompt: |
 
 # Allowlist: replaces Serena's default tool set. Cannot be combined with excluded_tools or included_optional_tools.
 fixed_tools:
+  - initial_instructions
   - get_symbols_overview
   - find_symbol
   - find_referencing_symbols

@@ -18,7 +18,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "echo \"Serena MCP is the mandatory LSP provider for code navigation and symbol edits. Before any code work, load its tool schemas with ToolSearch query: select:mcp__serena__get_symbols_overview,mcp__serena__find_symbol,mcp__serena__find_referencing_symbols,mcp__serena__find_declaration,mcp__serena__find_implementations,mcp__serena__get_diagnostics_for_file,mcp__serena__get_diagnostics_for_symbol,mcp__serena__replace_symbol_body,mcp__serena__insert_before_symbol,mcp__serena__insert_after_symbol,mcp__serena__rename_symbol,mcp__serena__safe_delete_symbol,mcp__serena__restart_language_server\""
+                        "command": "echo \"Use Serena MCP for code navigation and symbol edits: it resolves symbols through the language server, so lookups, references, and renames are exact. Before code work, load its tool schemas with ToolSearch query: select:mcp__serena__get_symbols_overview,mcp__serena__find_symbol,mcp__serena__find_referencing_symbols,mcp__serena__find_declaration,mcp__serena__find_implementations,mcp__serena__get_diagnostics_for_file,mcp__serena__get_diagnostics_for_symbol,mcp__serena__replace_symbol_body,mcp__serena__insert_before_symbol,mcp__serena__insert_after_symbol,mcp__serena__rename_symbol,mcp__serena__safe_delete_symbol,mcp__serena__restart_language_server\""
                     }
                 ]
             }

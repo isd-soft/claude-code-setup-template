@@ -30,9 +30,9 @@ Before any research or planning, scan the story for `(???)` markers. If any exis
 ## Context
 
 1. Identify the affected modules from the story's Modules section and match them against the root CLAUDE.md (already in context; do not re-read it).
-2. Resolve each module's technology, architecture, and hard constraints from the root CLAUDE.md and the affected modules' CLAUDE.md files. Never assume them from memory. Do not load CLAUDE.md files of unrelated modules.
+2. Resolve each module's architecture rules and hard constraints from the root CLAUDE.md and the affected modules' CLAUDE.md files, and its technology stack from its manifest and build files (for example `package.json`, `*.csproj`, `pom.xml`, `pyproject.toml`). Never assume them from memory. Do not load CLAUDE.md files of unrelated modules.
 3. Load project convention files for the layers the plan touches (for example `.claude/rules/`, contributing or architecture guides) if they exist. They are the source of truth for patterns, naming, error handling, and testing. Follow them; do not restate them in the plan.
-4. If the root CLAUDE.md does not describe modules or technology, ask the user instead of guessing.
+4. If the root CLAUDE.md does not describe modules or architecture rules, ask the user instead of guessing.
 
 ## Research
 
@@ -129,7 +129,7 @@ Every listed behavior must map to a test. No coverage-percentage targets unless 
 
 Before saving, verify:
 - No `(???)` markers remain in the story.
-- Technology and architecture resolved from CLAUDE.md files, not memory; hard constraints respected.
+- Architecture rules resolved from CLAUDE.md files and technology from manifest and build files, not memory; hard constraints respected.
 - Every acceptance criterion appears in the traceability table with steps and a verification method.
 - Every step lists exact verified file paths and is independently verifiable.
 - Every created or structurally changed artifact is specified once, in the step that introduces it.
@@ -145,7 +145,7 @@ Mirror the story path: a story at `ai/docs/stories/[FeatureName]/[NN]-[story-tit
 
 The plan file stays fully detailed; do not add a summary section to it. After saving, reply in chat with a quick read the developer can judge in about 30 seconds:
 
-1. Approach: 3 to 6 sentences on the shape of the solution: which artifacts are touched and how they fit together.
+1. Approach: a short paragraph on the shape of the solution: which artifacts are touched and how they fit together.
 2. Key changes table:
 
    | Layer | File / Symbol | Change |
