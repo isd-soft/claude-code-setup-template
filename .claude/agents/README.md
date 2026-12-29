@@ -1,6 +1,8 @@
 # .claude/agents
 
-Put custom subagents here, one `.md` file per agent (for example `code-reviewer.md`, `db-explorer.md`, `test-runner.md`). A subagent is a separate Claude instance with its own system prompt, tools and context window. The main session hands it a task, and only the agent's final answer comes back, so the main context stays small.
+Put custom subagents here, one `.md` file per agent (for example `db-explorer.md`, `test-runner.md`). A subagent is a separate Claude instance with its own system prompt, tools and context window. The main session hands it a task, and only the agent's final answer comes back, so the main context stays small.
+
+`code-reviewer.md` comes with the template. `execute-implementation-plan` uses it for the review of the finished code. It runs on `opus`, also when the code was written by a smaller model: a review should not be weaker than the model that wrote the code.
 
 ## What is good to put here
 
@@ -17,7 +19,7 @@ Put custom subagents here, one `.md` file per agent (for example `code-reviewer.
 name: code-reviewer
 description: Reviews changed code for bugs and rule violations. Use after a feature is implemented and before it is committed.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: opus
 ---
 
 You are a code reviewer for this solution.

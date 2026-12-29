@@ -35,5 +35,5 @@ A multi-root workspace (`.code-workspace`) can also group several projects, but 
 ## Adding a project
 
 1. Create or clone the project into `src/<project-name>`.
-2. From that folder, run the `init-child-project` skill to create its `CLAUDE.md`.
-3. From the root folder, run the `init-parent-project` skill (or edit the root `CLAUDE.md` by hand) so the "Module documentation" section links to the new project.
+2. From the root folder, run `/init-child-project src/<project-name>` to create its `CLAUDE.md`.
+3. Run the `init-parent-project` skill (or edit the root `CLAUDE.md` by hand) so the "Module documentation" section links to the new project.

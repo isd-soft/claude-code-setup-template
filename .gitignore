@@ -7,3 +7,13 @@
 # playwright-qa-cli skill: screenshot evidence and CLI session output (snapshots can contain page data)
 playwright-qa-screenshots/
 .playwright-cli/
+
+# Work logs and test evidence stay local. Stories and plans are committed with the code.
+ai/docs/logs/*
+!ai/docs/logs/.gitkeep
+
+# implement-story skill: approvals of one developer on one computer
+ai/docs/flow/
+
+# Python
+__pycache__/
