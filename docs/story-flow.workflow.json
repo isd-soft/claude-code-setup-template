@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Story flow: steps, skills and tools",
+    "locale": "en",
+    "quality_profile": "standard",
+    "feedback_links": false,
+    "output": "story-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "io",
+      "label": "Input and result"
+    },
+    {
+      "id": "developer",
+      "label": "Developer"
+    },
+    {
+      "id": "ai",
+      "label": "AI"
+    },
+    {
+      "id": "helpers",
+      "label": "Helpers: dashed line = optional"
+    }
+  ],
+  "mainPath": [
+    "idea",
+    "command",
+    "write-story",
+    "approve-story",
+    "write-plan",
+    "approve-plan",
+    "write-code",
+    "approve-code",
+    "prepare",
+    "approve-publish",
+    "publish",
+    "pull-request"
+  ],
+  "nodes": [
+    {
+      "id": "idea",
+      "lane": "io",
+      "col": 0,
+      "type": "external",
+      "label": "Story or idea",
+      "sublabel": "spec or ticket"
+    },
+    {
+      "id": "pull-request",
+      "lane": "io",
+      "col": 5,
+      "type": "external",
+      "label": "Pull request",
+      "sublabel": "review, merge"
+    },
+    {
+      "id": "command",
+      "lane": "developer",
+      "col": 0,
+      "type": "frontend",
+      "label": "/implement-story",
+      "sublabel": "one command"
+    },
+    {
+      "id": "approve-story",
+      "lane": "developer",
+      "col": 1,
+      "type": "security",
+      "label": "Stop 1: story",
+      "sublabel": "right scope?"
+    },
+    {
+      "id": "approve-plan",
+      "lane": "developer",
+      "col": 2,
+      "type": "security",
+      "label": "Stop 2: plan",
+      "sublabel": "right approach?"
+    },
+    {
+      "id": "approve-code",
+      "lane": "developer",
+      "col": 3,
+      "type": "security",
+      "label": "Stop 3: code",
+      "sublabel": "diff + docs"
+    },
+    {
+      "id": "approve-publish",
+      "lane": "developer",
+      "col": 4,
+      "type": "security",
+      "label": "Stop 4: publish",
+      "sublabel": "exact texts"
+    },
+    {
+      "id": "write-story",
+      "lane": "ai",
+      "col": 1,
+      "type": "backend",
+      "label": "Write story",
+      "sublabel": "create-userstory",
+      "tag": "MCP: Serena"
+    },
+    {
+      "id": "write-plan",
+      "lane": "ai",
+      "col": 2,
+      "type": "backend",
+      "label": "Write plan",
+      "sublabel": "create-implementation-plan",
+      "tag": "MCP: Serena"
+    },
+    {
+      "id": "write-code",
+      "lane": "ai",
+      "col": 3,
+      "type": "backend",
+      "label": "Code and tests",
+      "sublabel": "execute-implementation-plan",
+      "tag": "MCP: Serena + code-reviewer"
+    },
+    {
+      "id": "prepare",
+      "lane": "ai",
+      "col": 4,
+      "type": "backend",
+      "label": "Prepare publish",
+      "sublabel": "implement-story",
+      "tag": "git"
+    },
+    {
+      "id": "publish",
+      "lane": "ai",
+      "col": 5,
+      "type": "backend",
+      "label": "Commit, push, PR",
+      "sublabel": "implement-story",
+      "tag": "git, PR command"
+    },
+    {
+      "id": "ticket",
+      "lane": "helpers",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Update the ticket",
+      "sublabel": "after stop 1",
+      "tag": "optional"
+    },
+    {
+      "id": "explore",
+      "lane": "helpers",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Explore agent",
+      "sublabel": "docs: story, plan",
+      "tag": "optional"
+    },
+    {
+      "id": "ui-check",
+      "lane": "helpers",
+      "col": 3,
+      "type": "messagebus",
+      "label": "playwright-qa-cli",
+      "sublabel": "checks web pages",
+      "tag": "optional"
+    },
+    {
+      "id": "doc-rules",
+      "lane": "helpers",
+      "col": 4,
+      "type": "database",
+      "label": "write-project-docs",
+      "sublabel": "for plan and code",
+      "tag": "always"
+    }
+  ],
+  "edges": [
+    {
+      "id": "give-idea",
+      "from": "idea",
+      "to": "command"
+    },
+    {
+      "id": "start-story",
+      "from": "command",
+      "to": "write-story",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "show-story",
+      "from": "write-story",
+      "to": "approve-story",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "go-plan",
+      "from": "approve-story",
+      "to": "write-plan",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "show-plan",
+      "from": "write-plan",
+      "to": "approve-plan",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "go-code",
+      "from": "approve-plan",
+      "to": "write-code",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "show-code",
+      "from": "write-code",
+      "to": "approve-code",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "go-prepare",
+      "from": "approve-code",
+      "to": "prepare",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "show-texts",
+      "from": "prepare",
+      "to": "approve-publish",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "go-publish",
+      "from": "approve-publish",
+      "to": "publish",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "open-pr",
+      "from": "publish",
+      "to": "pull-request",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "use-ticket",
+      "from": "write-story",
+      "to": "ticket",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "use-explore",
+      "from": "explore",
+      "to": "write-plan",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "use-ui",
+      "from": "ui-check",
+      "to": "write-code",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "bottom"
+    },
+    {
+      "id": "use-docs",
+      "from": "doc-rules",
+      "to": "write-code",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ]
+}
